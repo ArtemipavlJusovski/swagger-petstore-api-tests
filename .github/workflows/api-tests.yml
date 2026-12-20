@@ -1,0 +1,29 @@
+name: Swagger Petstore API tests
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  petstore-api:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run real API integration tests
+        run: |
+          set -o pipefail
+          npm test 2>&1 | tee test-results.txt
+        shell: bash
+        env:
+          PETSTORE_BASE_URL: https://petstore.swagger.io/v2
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: petstore-api-results
+          path: test-results.txt
+          if-no-files-found: warn
