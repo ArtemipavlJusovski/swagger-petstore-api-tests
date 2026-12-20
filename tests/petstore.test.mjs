@@ -118,8 +118,15 @@ test('TC-11 unusual Unicode name and empty photo array', { timeout: 35_000 }, as
   } finally { await deleteIfExists(id); }
 });
 test('TC-12 POST malformed pet missing required fields returns 405 per published specification', async () => {
-  const result = await api('POST', '/pet', { id: uniqueId(), status: 'available' });
-  assert.equal(result.status, 405, result.text);
+  const id = uniqueId();
+  try {
+    const result = await api('POST', '/pet', { id, status: 'available' });
+    assert.equal(result.status, 405, result.text);
+  } finally {
+    // The demo endpoint may accept malformed input and create a pet despite
+    // the expected validation error. Clean up even when this test fails.
+    await deleteIfExists(id);
+  }
 });
 test('TC-13 GET /store/inventory returns JSON with counts', async () => {
   const result = await api('GET', '/store/inventory');
