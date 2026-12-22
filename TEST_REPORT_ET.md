@@ -47,4 +47,4 @@ Staatuskoodide ootused tulenevad **õpetaja ülesandes kirjeldatud vigaste sisen
 **Kood:** https://github.com/ArtemipavlJusovski/swagger-petstore-api-tests  
 **Algne ülesanne:** vähemalt viis endpoint'i, positiivsed, negatiivsed ja piirjuhud; vastuste sisu, staatused ja andmed; GitHubi link ja lühike raport.
 
-**Esitamise staatus:** GitHubis avaldatud; Teamsi ülesande `Inactive` tõttu pole õpetajale eraldi esitamist kinnitatud.
+**Esitamise staatus:** GitHubis avaldatud, Teamsi ülesandes on 22.12.2026 seisuga nupp `Turn in late` olemas. Õppija peab lingid sinna ise lisama ja esitamise kinnitama; õpetajale saatmine ei ole veel kinnitatud.
